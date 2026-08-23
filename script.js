@@ -110,6 +110,8 @@
     const stageThumb = viewer.querySelector('[data-stage-thumb]');
     const detailTitle = viewer.querySelector('[data-detail-title]');
     const detailDesc = viewer.querySelector('[data-detail-desc]');
+    const detailDownload = viewer.querySelector('[data-detail-download]');
+    const downloadLabel = detailDownload?.querySelector('[data-download-label]');
     const viewerStep = viewer.querySelector('[data-viewer-step]');
     const videoSrc = viewer.dataset.videoSrc;
     let activeIndex = 0;
@@ -117,6 +119,52 @@
     let segmentFrame = 0;
 
     if (!tabs.length || !sessionList || !poster || !embed || !stageThumb) return;
+
+    const updateDownload = (tab) => {
+      if (!detailDownload) return;
+      const href = tab.dataset.download;
+      if (!href) {
+        detailDownload.hidden = true;
+        detailDownload.removeAttribute('href');
+        detailDownload.removeAttribute('download');
+        return;
+      }
+      detailDownload.hidden = false;
+      detailDownload.href = href;
+      detailDownload.setAttribute('download', tab.dataset.downloadName || '');
+      if (downloadLabel) downloadLabel.textContent = tab.dataset.downloadLabel || '자료 다운로드';
+    };
+
+    const saveDownloadWithPicker = async (event) => {
+      if (!detailDownload || typeof window.showSaveFilePicker !== 'function') return;
+      const href = detailDownload.getAttribute('href');
+      if (!href) return;
+
+      event.preventDefault();
+      const suggestedName = detailDownload.getAttribute('download') || href.split('/').pop() || '다운로드';
+      const lowerName = suggestedName.toLowerCase();
+      const pickerTypes = lowerName.endsWith('.xlsx')
+        ? [{ description: 'Excel 통합 문서', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }]
+        : [{ description: '텍스트 문서', accept: { 'text/plain': ['.txt'] } }];
+
+      try {
+        // Call the picker before any asynchronous work so the browser opens
+        // the Save As dialog directly from the user's click.
+        const handle = await window.showSaveFilePicker({ suggestedName, types: pickerTypes });
+        const response = await fetch(new URL(href, window.location.href));
+        if (!response.ok) throw new Error(`Download failed: ${response.status}`);
+        const writable = await handle.createWritable();
+        await writable.write(await response.blob());
+        await writable.close();
+      } catch (error) {
+        if (error?.name !== 'AbortError') {
+          console.error('파일을 저장하지 못했습니다.', error);
+          window.alert('파일을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        }
+      }
+    };
+
+    detailDownload?.addEventListener('click', saveDownloadWithPicker);
 
     const stopVideo = () => {
       cancelAnimationFrame(segmentFrame);
@@ -144,6 +192,7 @@
       poster.setAttribute('aria-label', `${tab.dataset.title} 영상 재생`);
       if (detailTitle) detailTitle.textContent = tab.dataset.title;
       if (detailDesc) detailDesc.textContent = tab.dataset.desc;
+      updateDownload(tab);
       if (viewerStep) viewerStep.textContent = `${index + 1} / ${tabs.length}`;
     };
 
@@ -151,6 +200,7 @@
       tab.setAttribute('aria-pressed', String(index === 0));
       tab.addEventListener('click', () => selectTab(tab, index));
     });
+    updateDownload(tabs[0]);
 
     poster.addEventListener('click', () => {
       const tab = tabs[activeIndex];
