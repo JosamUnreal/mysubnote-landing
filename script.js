@@ -1,10 +1,4 @@
 (() => {
-  document.querySelectorAll('[data-app-notice]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      window.alert('현재 앱 준비중입니다');
-    });
-  });
-
   const introVideo = document.querySelector('[data-intro-video]');
   const videoPoster = introVideo?.querySelector('.intro-video-poster');
   if (introVideo && videoPoster) {
