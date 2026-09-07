@@ -503,15 +503,16 @@ body.lightbox-lock{overflow:hidden}
 /* 버튼 아래 작은 설명줄 — 무엇으로 열리는지 미리 알려준다.
    헤더 CTA는 공간이 좁아서 줄 높이를 최소로 잡고 letter-spacing을 줄였다. */
 .nav-cta{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
-.nav-cta small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;opacity:.82;letter-spacing:-.01em}
+.nav-cta small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;opacity:.62;letter-spacing:-.01em}
 
 .btn-stack{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}
-.btn-stack small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;opacity:.8}
+.btn-stack small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;opacity:.6}
 
-/* Google Play 다운로드 링크 — 아이콘과 글자를 세로 가운데로 맞춘다 */
-.play-download{margin-top:14px;font-size:14px}
-.play-download a{display:inline-flex;align-items:center;gap:7px;font-weight:700}
-.play-download img{width:18px;height:18px;flex:0 0 auto}
+/* Google Play 다운로드 링크 — 아이콘과 글자를 세로 가운데로 맞춘다.
+   주 동선인 위 두 버튼보다 덜 튀도록 크기와 굵기를 한 단계 낮췄다. */
+.play-download{margin-top:10px;font-size:12px}
+.play-download a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.play-download img{width:15px;height:15px;flex:0 0 auto}
 
 /* 설치 안내(사용가이드)에서는 문장 안에 링크가 들어가므로 위 margin을 쓰지 않는다 */
 .play-store-note.play-download{margin-top:0}
