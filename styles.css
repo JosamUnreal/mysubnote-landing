@@ -510,9 +510,13 @@ body.lightbox-lock{overflow:hidden}
 
 /* Google Play 다운로드 링크 — 아이콘과 글자를 세로 가운데로 맞춘다.
    주 동선인 위 두 버튼보다 덜 튀도록 크기와 굵기를 한 단계 낮췄다. */
-.play-download{margin-top:10px;font-size:12px}
+.play-download{margin-top:10px;font-size:13px}
 .play-download a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
-.play-download img{width:15px;height:15px;flex:0 0 auto}
+.play-download img{width:12px;height:12px;flex:0 0 auto}
+/* 히어로 안에서는 .hero p(font-size:19px; margin:0 0 30px)가 우선순위에서 이겨
+   위 두 값이 통째로 무시됐다. 선택자를 한 단계 올려 실제로 적용되게 한다.
+   (.hero p = 클래스1+요소1 > .play-download = 클래스1) */
+.hero p.play-download{font-size:13px;margin:12px 0 26px}
 
 /* 설치 안내(사용가이드)에서는 문장 안에 링크가 들어가므로 위 margin을 쓰지 않는다 */
 .play-store-note.play-download{margin-top:0}
