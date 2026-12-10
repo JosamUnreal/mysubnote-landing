@@ -415,4 +415,24 @@
       }, { passive: true });
     }
   });
+
+  // [2026-12-10] 출력하기 홍보 카드: 서브노트형 ↔ 시험지형 미리보기 전환
+  document.querySelectorAll('[data-print-mock]').forEach((mock) => {
+    const tabs = [...mock.querySelectorAll('[data-pm-mode]')];
+    const panels = [...mock.querySelectorAll('[data-pm-panel]')];
+    if (!tabs.length || !panels.length) return;
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.pmMode;
+        tabs.forEach((t) => {
+          const on = t.dataset.pmMode === mode;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.pmPanel !== mode;
+        });
+      });
+    });
+  });
 })();

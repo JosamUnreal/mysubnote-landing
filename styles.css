@@ -520,3 +520,49 @@ body.lightbox-lock{overflow:hidden}
 
 /* 설치 안내(사용가이드)에서는 문장 안에 링크가 들어가므로 위 margin을 쓰지 않는다 */
 .play-store-note.play-download{margin-top:0}
+
+/* ===== 오답노트 & 인쇄·PDF 출력 홍보 섹션 (2026-12-10) ===== */
+.guide-nav.guide-nav-5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.guide-nav.guide-nav-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.guide-nav.guide-nav-5{grid-template-columns:1fr}}
+
+.new-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#fff4e0;color:#c26f00;font-size:11px;font-weight:900;letter-spacing:.04em;margin-right:7px;vertical-align:1px}
+.print-sample-actions{margin-top:22px}
+.print-sample-actions .btn{font-size:14px;padding:11px 16px}
+
+.print-promo-visual{padding:18px;display:flex;flex-direction:column;gap:12px}
+.pm-topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pm-chip{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.pm-chip-teal{background:#eef8f7;color:#087f78}
+.pm-chip-blue{background:#eff6ff;color:#2c67d8}
+.pm-tabs{display:inline-flex;gap:4px}
+.pm-tab{padding:5px 10px;border-radius:8px;border:1px solid #d7e1ec;background:#fff;color:#52657b;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.pm-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.pm-a4{background:#fff;border:1px solid #d7e1ec;border-radius:10px;padding:15px 16px;box-shadow:0 6px 18px rgba(13,39,75,.07);font-size:13px;line-height:1.55;color:var(--ink)}
+.pm-a4-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding-bottom:7px;margin-bottom:10px;border-bottom:2px solid var(--navy)}
+.pm-a4-head strong{color:var(--navy);font-size:13.5px}
+.pm-a4-head span{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.pm-subj{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.pm-q{font-weight:850;color:var(--ink)}
+.pm-hint{display:inline-block;margin:5px 0 6px;padding:2px 8px;border-radius:999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11.5px;font-weight:800}
+.pm-ans{padding-left:6px;color:#334155;font-size:12.5px}
+.pm-hl{background:#fef08a;padding:0 2px;border-radius:2px}
+.pm-accent{color:#2563eb;font-weight:800}
+.pm-memo{margin-top:8px;padding:5px 8px;border-left:3px solid #f59e0b;background:#fffbeb;color:#78350f;font-size:11.5px;border-radius:0 6px 6px 0}
+.pm-exam-foot{margin-top:12px;padding-top:8px;border-top:1px dashed #cbd5e1;color:var(--teal);font-size:12px;font-weight:800}
+.pm-opts{display:flex;flex-wrap:wrap;gap:6px}
+.pm-opts span{padding:3px 9px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:#52657b;font-size:11.5px;font-weight:700}
+
+.wrong-folder-mock{padding:18px;display:flex;flex-direction:column;gap:10px}
+.wf-head{font-size:13px;font-weight:900;color:var(--navy);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.wf-folder{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;border-left:4px solid var(--blue);background:#eff6ff;color:var(--navy);font-size:13.5px;font-weight:850}
+.wf-folder b{color:var(--blue);font-size:12.5px}
+.wf-items{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#495d75}
+.wf-items > div{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.wf-items > div:last-child{border-bottom:0}
+.wf-items small{color:var(--muted);font-size:12px}
+.wf-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:6px}
+.wf-btn-primary{padding:6px 12px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:800}
+.wf-btn-outline{padding:6px 12px;border-radius:8px;border:1px solid var(--navy);color:var(--navy);font-size:12px;font-weight:800}
