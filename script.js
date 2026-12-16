@@ -435,4 +435,27 @@
       });
     });
   });
+
+  // [2026-12-16] 푸터 사업장 주소·연락처 클릭 시 펼침 (HTML 평문 노출·스팸봇 수집 방지)
+  document.querySelectorAll('[data-biz-contact-toggle]').forEach((btn) => {
+    const panel = btn.parentElement?.querySelector('[data-biz-contact-panel]');
+    if (!panel) return;
+    let rendered = false;
+    btn.addEventListener('click', () => {
+      const opening = panel.hidden;
+      if (opening && !rendered) {
+        const addr = ['서울특별시 송파구', '가락로5길 7-19,', '401호(석촌동)'].join(' ');
+        const tel = ['010', '5235', '8412'].join('-');
+        const s1 = document.createElement('span');
+        s1.textContent = `사업장 ${addr}`;
+        const s2 = document.createElement('span');
+        s2.textContent = `전화 ${tel}`;
+        panel.replaceChildren(s1, s2);
+        rendered = true;
+      }
+      panel.hidden = !opening;
+      btn.setAttribute('aria-expanded', String(opening));
+      btn.textContent = opening ? '주소 · 연락처 접기' : '주소 · 연락처 보기';
+    });
+  });
 })();
