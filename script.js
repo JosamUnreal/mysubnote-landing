@@ -438,7 +438,7 @@
 
   // [2026-12-16] 푸터 사업장 주소·연락처 클릭 시 펼침 (HTML 평문 노출·스팸봇 수집 방지)
   document.querySelectorAll('[data-biz-contact-toggle]').forEach((btn) => {
-    const panel = btn.parentElement?.querySelector('[data-biz-contact-panel]');
+    const panel = btn.closest('.business')?.querySelector('[data-biz-contact-panel]');
     if (!panel) return;
     let rendered = false;
     btn.addEventListener('click', () => {
@@ -455,7 +455,9 @@
       }
       panel.hidden = !opening;
       btn.setAttribute('aria-expanded', String(opening));
-      btn.textContent = opening ? '주소 · 연락처 접기' : '주소 · 연락처 보기';
+      const label = opening ? '주소 및 연락처 접기' : '주소 및 연락처 보기';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
     });
   });
 })();
