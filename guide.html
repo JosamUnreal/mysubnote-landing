@@ -5,7 +5,8 @@
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="navlinks" aria-label="주요 메뉴">
       <a href="/">소개</a>
-      <a href="/guide">주요 기능 보기</a>
+      <a class="active" href="/guide">주요 기능 보기</a>
+      <a href="/follow">팔로우 스터디</a>
       <a href="/howto">사용가이드</a>
       <a href="/pricing">요금제</a>
       <a href="/support">고객센터</a>
@@ -51,6 +52,43 @@
 </div></div>
  <div class="showcase reverse audio-study-showcase" style="margin-top:72px"><div class="copy"><h3>TTS·녹음 오디오학습</h3><p>직접 녹음한 음성과 TTS로 만든 암기 문장을 재생해 이동하거나 운동하는 동안에도 반복해서 학습할 수 있습니다.</p><ul class="checks"><li>녹음 파일 20초 미만</li><li>TTS 문장 150자 제한</li><li>카드 모드에서도 음성 재생</li></ul></div><div class="visual audio-study-visual"><img src="assets/audio-new.png" alt="오디오 학습 화면"></div></div>
  <div class="showcase" style="margin-top:72px"><div class="copy"><h3>손으로 쓰며 기억하는 두들링 학습</h3><p>직접 쓰고 그리는 방식이 익숙한 학습자를 위한 기능입니다. 손의 움직임과 시각적 표현을 함께 활용해 내용을 떠올리고, 반복해서 써보며 기억을 강화하는 또 하나의 암기 방법입니다.</p><ul class="checks"><li>손으로 직접 쓰고 그리며 내용 떠올리기</li><li>익숙한 필기 방식으로 반복해서 암기하기</li><li>글자·기호·선·그림을 자유롭게 활용하기</li></ul></div><div class="visual"><img src="assets/doodling.jpg" alt="두들링 학습 실제 화면"></div></div>
+ <div id="gpt-explain" class="showcase reverse" style="margin-top:72px">
+  <div class="copy">
+   <span class="step"><span class="new-pill">NEW</span>GPT 해설 바로가기 (전체 이용 가능)</span>
+   <h3>이해가 안 될 땐,<br>버튼 한 번으로 GPT 해설</h3>
+   <p>문제학습 정답 화면과 빈칸학습 지문 화면의 <b>GPT 해설</b> 버튼을 누르면, 현재 보고 있는 문제와 정답이 질문 형태로 자동 정리되어 본인의 ChatGPT 창으로 바로 연결됩니다. 별도의 마이서브노트 크레딧 소모 없이 어려운 개념·원리·암기 포인트를 바로 이해할 수 있습니다.</p>
+   <ul class="checks">
+    <li>문제 정답 카드·빈칸 지문 카드 우측 상단에서 원클릭 실행</li>
+    <li>현재 문제와 정답을 자동으로 채워 ChatGPT에서 바로 전송 가능</li>
+    <li>마이서브노트 크레딧 소모 없이 본인의 ChatGPT 계정으로 이용</li>
+   </ul>
+   <div class="gpt-caution-box">
+    <strong>GPT 해설 이용 시 주의사항</strong>
+    <ul>
+     <li>ChatGPT가 생성하는 해설은 개념 이해를 돕기 위한 <b>참고용 보조 설명</b>이며, 내용의 정확성을 보장하지 않습니다.</li>
+     <li>AI 특성상 사실과 다른 설명(환각)이나 <b>최신 법령 개정 사항·수치·시험 기준과 일치하지 않는 내용</b>이 포함될 수 있습니다.</li>
+     <li>최종 암기와 답안 작성은 반드시 <b>본인이 정리한 원본 정답 및 공신력 있는 교재·최신 법령</b>을 기준으로 확인해 주세요.</li>
+     <li>외부 서비스(OpenAI ChatGPT)로 연결되는 기능이므로, 로그인 상태 및 이용 한도는 사용자의 ChatGPT 계정 정책을 따릅니다.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="visual gpt-mock" aria-label="GPT 해설 연동 흐름 예시">
+   <div class="gpt-mock-card">
+    <div class="gpt-mock-card-head">
+     <strong>정답 카드</strong>
+     <span class="gpt-mock-btn">GPT 해설</span>
+    </div>
+    <div class="gpt-mock-q">Q. 물올림장치의 설치기준 2가지를 쓰시오.</div>
+    <div class="gpt-mock-a">① 전용의 수조를 설치할 것 · ② 유효수량 100 L 이상, 구경 15 mm 이상 급수배관 연결</div>
+   </div>
+   <div class="gpt-mock-arrow" aria-hidden="true">↓ 문제·정답 자동 입력 후 ChatGPT 연결</div>
+   <div class="gpt-mock-reply">
+    <div class="gpt-mock-reply-head">ChatGPT 해설 예시</div>
+    <p>물올림장치는 펌프가 수조보다 높은 위치에 있을 때 펌프 내부를 항상 물로 채워 공회전을 방지하는 장치입니다. 전용 수조를 두는 이유는 다른 용수로 물이 빠지지 않게 하기 위함이며…</p>
+    <div class="gpt-mock-reply-note">※ AI 해설은 이해를 돕기 위한 참고용이며, 최종 암기 기준은 원본 정답과 최신 법령을 확인하세요.</div>
+   </div>
+  </div>
+ </div>
 </div></section>
 
 <section id="edit" class="section soft"><div class="container showcase">
@@ -140,6 +178,19 @@
   </div>
  </div>
 </div></section>
+
+<section class="section">
+  <div class="container">
+    <div class="follow-promo-band">
+      <div>
+        <div class="kicker">FOLLOW STUDY</div>
+        <h3>스터디원과 과목을 나누어 만들고 함께 공부해 보세요</h3>
+        <p>베이직 3인 스터디부터 프리미엄 10인 스터디, 프로페서 100명 공유까지 — 각자 맡은 과목을 만들고 팔로우로 실시간 공유해 보세요.</p>
+      </div>
+      <a class="btn btn-light" href="/follow">팔로우 스터디 자세히 보기 →</a>
+    </div>
+  </div>
+</section>
 
 </main>
 <footer class="site-footer">
