@@ -490,7 +490,7 @@
     let activeCategory = "전체";
     let searchQuery = "";
     let selectedId = null;
-    let includeImagesOnCopy = true;
+    let includeImagesOnCopy = false;
 
     function getPublishedSet() {
       try {
@@ -572,12 +572,12 @@
 
     function formatInline(raw) {
       let s = escapeHtml(raw);
-      // **bold**
-      s = s.replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:700;color:#0d274b;">$1</strong>');
+      // **bold** — 담백하게 본문과 같은 톤의 굵기만 적용 (튀는 원색 제거)
+      s = s.replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:700;color:#111111;">$1</strong>');
       // Auto-link https://...
       s = s.replace(
         /(https?:\/\/[^\s<]+)/g,
-        '<a href="$1" target="_blank" rel="noopener" style="color:#2c67d8;font-weight:700;text-decoration:underline;">$1</a>'
+        '<a href="$1" target="_blank" rel="noopener" style="color:#334155;text-decoration:underline;">$1</a>'
       );
       return s;
     }
@@ -594,17 +594,16 @@
       const src = absoluteUrls ? `${SITE_ORIGIN}${clean}` : clean;
       const cap = escapeHtml(imgItem.caption || "");
       return (
-        `<figure style="margin:24px 0;text-align:center;">` +
-        `<img src="${escapeHtml(src)}" alt="${cap}" style="max-width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;display:block;margin:0 auto;">` +
-        (cap ? `<figcaption style="margin-top:8px;font-size:13px;color:#64748b;">${cap}</figcaption>` : "") +
+        `<figure style="margin:28px 0;text-align:center;">` +
+        `<img src="${escapeHtml(src)}" alt="${cap}" style="max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;">` +
+        (cap ? `<figcaption style="margin-top:8px;font-size:13px;color:#777777;">${cap}</figcaption>` : "") +
         `</figure>`
       );
     }
 
-    // Converts post body (Markdown / ■ headings / bullets / blockquotes) into clean inline-styled HTML
-    // that survives pasting directly into Tistory & Naver Blog editors.
+    // 담백한 일반 에디토리얼(브런치/수험 블로그) 톤의 HTML 생성 — AI 느낌의 원색 바·광고 박스·이모지 배제
     function buildRichPostHtml(post, opts = {}) {
-      const { includeImages = true, absoluteUrls = true, includeFooterCta = true } = opts;
+      const { includeImages = false, absoluteUrls = true } = opts;
       const images = post.generatedImages || [];
       const lines = String(post.body || "").split(/\r?\n/);
       const chunks = [];
@@ -614,14 +613,13 @@
       const flushList = () => {
         if (!listItems.length) return;
         chunks.push(
-          `<ul style="margin:12px 0 20px;padding-left:22px;color:#1e293b;font-size:16px;line-height:1.9;">` +
+          `<ul style="margin:14px 0 22px;padding-left:20px;color:#222222;font-size:16px;line-height:1.95;word-break:keep-all;">` +
             listItems.map((li) => `<li style="margin-bottom:8px;">${li}</li>`).join("") +
           `</ul>`
         );
         listItems = [];
       };
 
-      // Insert hero image at top
       if (includeImages && images[0]) {
         chunks.push(makeFigureHtml(images[0], absoluteUrls));
       }
@@ -633,37 +631,36 @@
           continue;
         }
 
-        // H2: "## ..." or "■ ..."
+        // H2: "## ..." or "■ ..." — 과한 컬러 바 없이 깔끔한 검정 소제목 + 얇은 하단선
         if (/^(##\s+|■\s*)/.test(line)) {
           flushList();
           h2Count += 1;
           const text = line.replace(/^(##\s+|■\s*)/, "").trim();
           chunks.push(
-            `<h2 style="font-size:21px;font-weight:800;color:#0d274b;margin:34px 0 14px;padding:4px 0 4px 14px;border-left:4px solid #0a9b91;line-height:1.45;">${formatInline(text)}</h2>`
+            `<h2 style="font-size:21px;font-weight:700;color:#111111;margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid #e5e7eb;line-height:1.45;word-break:keep-all;">${formatInline(text)}</h2>`
           );
-          // Insert 2nd image (infographic) right under the 2nd section heading
           if (includeImages && h2Count === 2 && images[1]) {
             chunks.push(makeFigureHtml(images[1], absoluteUrls));
           }
           continue;
         }
 
-        // H3: "### ..." or "1단계: ..."
-        if (/^###\s+/.test(line) || /^[1-9]단계[:.]\s*/.test(line)) {
+        // H3: "### ..." — 원색 블루 대신 차분한 다크그레이
+        if (/^###\s+/.test(line)) {
           flushList();
           const text = line.replace(/^###\s+/, "").trim();
           chunks.push(
-            `<h3 style="font-size:17.5px;font-weight:800;color:#1d4ed8;margin:22px 0 8px;line-height:1.5;">${formatInline(text)}</h3>`
+            `<h3 style="font-size:17px;font-weight:700;color:#222222;margin:26px 0 10px;line-height:1.5;word-break:keep-all;">${formatInline(text)}</h3>`
           );
           continue;
         }
 
-        // Blockquote: "> ..."
+        // Blockquote: "> ..." — 은은한 회색 세로선만 (배경 박스·굵은 폰트 제거)
         if (/^>\s*/.test(line)) {
           flushList();
           const text = line.replace(/^>\s*/, "").trim();
           chunks.push(
-            `<blockquote style="margin:22px 0;padding:16px 18px;background:#f8fafc;border-left:4px solid #2c67d8;border-radius:0 10px 10px 0;color:#1e293b;font-size:15.5px;line-height:1.8;font-weight:600;">${formatInline(text)}</blockquote>`
+            `<blockquote style="margin:26px 0;padding:4px 0 4px 16px;border-left:3px solid #cbd5e1;color:#555555;font-size:15.5px;line-height:1.85;word-break:keep-all;">${formatInline(text)}</blockquote>`
           );
           continue;
         }
@@ -675,38 +672,15 @@
           continue;
         }
 
-        // Skip standalone trailing URL line if we render a nice CTA box
-        if (includeFooterCta && /^마이서브노트.*https:\/\/mysubnote\.kr/.test(line)) {
-          flushList();
-          continue;
-        }
-
         // Normal paragraph
         flushList();
         chunks.push(
-          `<p style="margin:0 0 16px;font-size:16px;line-height:1.9;color:#1e293b;">${formatInline(line)}</p>`
+          `<p style="margin:0 0 18px;font-size:16px;line-height:1.95;color:#222222;word-break:keep-all;">${formatInline(line)}</p>`
         );
       }
       flushList();
 
-      // If there were fewer than 2 headings, still append the 2nd image before CTA
-      if (includeImages && h2Count < 2 && images[1]) {
-        chunks.push(makeFigureHtml(images[1], absoluteUrls));
-      }
-
-      if (includeFooterCta) {
-        const isFollowTopic = /팔로우|스터디/.test((post.keyword || "") + (post.title || ""));
-        const ctaUrl = isFollowTopic ? "https://mysubnote.kr/follow" : "https://mysubnote.kr";
-        const ctaLabel = isFollowTopic ? "마이서브노트 팔로우 스터디 자세히 보기" : "마이서브노트 자세히 보기";
-        chunks.push(
-          `<div style="margin:28px 0 12px;padding:18px 20px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;">` +
-            `<p style="margin:0 0 8px;font-size:15.5px;font-weight:800;color:#0d274b;">공부 자료는 한곳에, 학습 방법은 내 방식대로 — 마이서브노트</p>` +
-            `<p style="margin:0;font-size:14.5px;line-height:1.7;color:#334155;">설치 없이 브라우저에서 바로 시작할 수 있습니다. 👉 <a href="${ctaUrl}" target="_blank" rel="noopener" style="color:#2c67d8;font-weight:800;text-decoration:underline;">${ctaLabel} (${ctaUrl})</a></p>` +
-          `</div>`
-        );
-      }
-
-      return chunks.join("\n");
+      return `<div style="font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;color:#222222;">\n${chunks.join("\n")}\n</div>`;
     }
 
     function getFilteredPosts() {
