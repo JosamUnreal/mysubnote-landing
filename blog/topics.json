@@ -1,0 +1,362 @@
+[
+  {
+    "id": "topic-001",
+    "category": "소방·법령",
+    "exam": "소방시설관리사 2차",
+    "keyword": "소방시설관리사 2차 단권화 암기법",
+    "angle": "방대한 화재안전기술기준(NFTC)과 소방관계법령을 눈으로만 읽다 실패하는 이유와 백지 인출·두문자 힌트 반복 루틴",
+    "featureFocus": "직접 쓰기 + AI 채점 + 두문자 힌트",
+    "recommendedAssets": ["assets/main-screen.png", "assets/grade-full.png"],
+    "done": true
+  },
+  {
+    "id": "topic-002",
+    "category": "통암기 자격증",
+    "exam": "위험물산업기사·기능장 실기",
+    "keyword": "위험물산업기사 실기 필답형 통암기 방법",
+    "angle": "100% 필답형 위험물 실기에서 지정수량·제조소 시설기준·소화설비 수치를 토씨 안 틀리고 외우는 빈칸+오답노트 전략",
+    "featureFocus": "핵심어 빈칸학습 + 오답노트",
+    "recommendedAssets": ["assets/blank-study.png", "assets/blank-edit.png"],
+    "done": false
+  },
+  {
+    "id": "topic-003",
+    "category": "공부법·스터디",
+    "exam": "자격증 3인 스터디",
+    "keyword": "자격증 스터디 과목 분담 문제 공유 방법",
+    "angle": "혼자 전 과목 서브노트 만들다 지치는 수험생을 위한 3인·10인 과목 분업 제작 + 팔로우 실시간 공유 스터디 운영법",
+    "featureFocus": "팔로우 스터디 (베이직 3명 · 프리미엄 10명)",
+    "recommendedAssets": ["assets/main-screen.png", "assets/subject-create.png"],
+    "done": false
+  },
+  {
+    "id": "topic-004",
+    "category": "통암기 자격증",
+    "exam": "산업안전기사·건설안전기사 실기",
+    "keyword": "산업안전기사 실기 필답형 암기 요령",
+    "angle": "산업안전보건기준에 관한 규칙과 안전기준 줄글 암기를 이동 중 오디오(TTS)와 카드 모드로 쪼개 외우는 방법",
+    "featureFocus": "카드학습 + TTS·녹음 오디오학습",
+    "recommendedAssets": ["assets/card-quiz-card.png", "assets/audio-new.png"],
+    "done": false
+  },
+  {
+    "id": "topic-005",
+    "category": "소방·법령",
+    "exam": "소방설비기사 실기",
+    "keyword": "소방설비기사 실기 단답형 화재안전기준 암기",
+    "angle": "기계·전기 소방설비기사 실기에서 자주 나오는 설비별 설치기준 수치와 도식·계통도를 스케치+정답 편집으로 한곳에 정리하기",
+    "featureFocus": "정답 편집(형광펜·도식) + 두들링 스케치",
+    "recommendedAssets": ["assets/answer-edit-exact.png", "assets/doodling.jpg"],
+    "done": false
+  },
+  {
+    "id": "topic-006",
+    "category": "통암기 자격증",
+    "exam": "행정사 2차",
+    "keyword": "행정사 2차 논술 서술형 조문 암기법",
+    "angle": "민법·행정절차론·사무관리론 법령 조문을 법제처 연동으로 바로 문제화하고 서술형 답안을 AI 채점으로 점검하는 루틴",
+    "featureFocus": "법제처 연동 AI 문제생성 + AI 채점",
+    "recommendedAssets": ["assets/doc-upload.png", "assets/grade-partial.png"],
+    "done": false
+  },
+  {
+    "id": "topic-007",
+    "category": "공부법·스터디",
+    "exam": "서술형 시험 공통",
+    "keyword": "오답노트 A4 모의시험지 만들어 실전 연습",
+    "angle": "평소 틀린 문제만 원클릭 오답노트에 모았다가 시험 2주 전 랜덤 시험지형 PDF로 뽑아 실전 시간 재고 푸는 법",
+    "featureFocus": "오답노트 + 시험지형 A4 인쇄/PDF",
+    "recommendedAssets": ["assets/settings-new.png", "assets/main-screen.png"],
+    "done": false
+  },
+  {
+    "id": "topic-008",
+    "category": "통암기 자격증",
+    "exam": "전기기사·전기공사기사 실기",
+    "keyword": "전기기사 실기 단답형 통암기 전략",
+    "angle": "계산 문제 못지않게 당락을 가르는 전기기사 실기 단답형 300선을 엑셀 일괄등록과 중요도 별표 필터로 7회독하는 법",
+    "featureFocus": "Excel 일괄추가 + 중요도 별표 필터",
+    "recommendedAssets": ["assets/subject-create.png", "assets/settings-new.png"],
+    "done": false
+  },
+  {
+    "id": "topic-009",
+    "category": "소방·법령",
+    "exam": "소방시설관리사·기술사",
+    "keyword": "화재안전기술기준 NFTC 개정 법령 정리 방법",
+    "angle": "매년 바뀌는 소방 법령과 NFTC를 종이책에 가필하다 포기하는 문제 해결: 법제처 검색으로 최신 조문만 빠르게 업데이트하기",
+    "featureFocus": "법제처 연동 + 실시간 수정 동기화",
+    "recommendedAssets": ["assets/doc-upload.png", "assets/doc-select.png"],
+    "done": false
+  },
+  {
+    "id": "topic-010",
+    "category": "통암기 자격증",
+    "exam": "손해사정사·손해평가사 2차",
+    "keyword": "손해사정사 2차 약관 서술형 통암기 공부법",
+    "angle": "방대한 보험약관과 손해액 산정 기준을 이해 없이 외울 때 막히는 지점을 GPT 해설 연동으로 바로 이해하고 암기하는 법",
+    "featureFocus": "GPT 해설 바로가기 + 핵심어 빈칸학습",
+    "recommendedAssets": ["assets/blank-study.png", "assets/grade-full.png"],
+    "done": false
+  },
+  {
+    "id": "topic-011",
+    "category": "공부법·스터디",
+    "exam": "Anki 사용자 전환",
+    "keyword": "Anki 안키 덱 가져와서 서술형 직접 쓰기 연습",
+    "angle": "눈으로 넘기는 플래시카드의 한계(막상 시험지에 못 쓰는 현상)를 Anki 덱 가져오기 + 직접 쓰기·AI 채점으로 보완하는 방법",
+    "featureFocus": "Anki 파일 가져오기 + 직접 쓰기",
+    "recommendedAssets": ["assets/subject-create.png", "assets/grade-partial.png"],
+    "done": false
+  },
+  {
+    "id": "topic-012",
+    "category": "통암기 자격증",
+    "exam": "관세사·공인노무사 2차",
+    "keyword": "관세사 2차 관세법 조문 통암기 두문자 정리",
+    "angle": "조문 요건과 예외 조항을 빠뜨리지 않고 써내기 위한 두문자 힌트 설계법과 빈칸 하나씩 열기 훈련",
+    "featureFocus": "두문자 힌트 + 빈칸 순차 열기 단축키",
+    "recommendedAssets": ["assets/card-quiz-2.png", "assets/blank-study.png"],
+    "done": false
+  },
+  {
+    "id": "topic-013",
+    "category": "소방·법령",
+    "exam": "소방기술사",
+    "keyword": "소방기술사 서브노트 디지털 단권화 방법",
+    "angle": "수백 장 종이 바인더 서브노트를 PC·태블릿·스마트폰 어디서나 이어풀고, 필요한 과목만 A4 서브노트형으로 출력하는 워크플로우",
+    "featureFocus": "다른 기기 이어풀기 + 서브노트형 출력",
+    "recommendedAssets": ["assets/main-screen.png", "assets/answer-edit-exact.png"],
+    "done": false
+  },
+  {
+    "id": "topic-014",
+    "category": "통암기 자격증",
+    "exam": "주택관리사 2차",
+    "keyword": "주택관리사 2차 주관식 관계법규 암기 전략",
+    "angle": "공동주택관리법 숫자·기간·절차 주관식 문제를 헷갈리지 않게 표·색상 강조와 빈칸으로 반복 인출하는 법",
+    "featureFocus": "정답 형광펜 편집 + 빈칸학습",
+    "recommendedAssets": ["assets/answer-edit-exact.png", "assets/blank-edit.png"],
+    "done": false
+  },
+  {
+    "id": "topic-015",
+    "category": "공부법·스터디",
+    "exam": "직장인 수험생 공통",
+    "keyword": "직장인 수험생 출퇴근 오디오 암기 루틴",
+    "angle": "하루 1시간 출퇴근·산책 시간을 암기 시간으로 바꾸는 150자 핵심 TTS 음원 제작 + 셔플 반복재생 활용법",
+    "featureFocus": "TTS 오디오학습 + 셔플 반복재생",
+    "recommendedAssets": ["assets/audio-new.png", "assets/card-quiz-card.png"],
+    "done": false
+  },
+  {
+    "id": "topic-016",
+    "category": "통암기 자격증",
+    "exam": "건축시공기술사·토목시공기술사",
+    "keyword": "건축시공기술사 서브노트 도식·키워드 암기법",
+    "angle": "기술사 답안의 핵심인 공정 도식·모식도를 손으로 직접 그려 기억하는 두들링 학습과 참고 이미지 삽입 팁",
+    "featureFocus": "두들링 스케치 + Ctrl+V 참고 이미지 삽입",
+    "recommendedAssets": ["assets/doodling.jpg", "assets/answer-edit-exact.png"],
+    "done": false
+  },
+  {
+    "id": "topic-017",
+    "category": "소방·법령",
+    "exam": "소방시설관리사 2차",
+    "keyword": "소방시설관리사 공학단위 특수기호 빠른 입력",
+    "angle": "L/min, ℃, ㎡, MPa 같은 공학 단위를 한영 전환 없이 타이핑하는 입력 매크로 설정 팁 (서술형 연습 속도 2배)",
+    "featureFocus": "입력 매크로 + 9개 카테고리 특수기호",
+    "recommendedAssets": ["assets/main-screen.png", "assets/grade-full.png"],
+    "done": false
+  },
+  {
+    "id": "topic-018",
+    "category": "통암기 자격증",
+    "exam": "임용고시 (교육학·전공)",
+    "keyword": "임용고시 전공 서술형 키워드 인출 공부법",
+    "angle": "임용고시 기입형·서술형에서 핵심 키워드 누락을 막아주는 AI 부분정답 채점 피드백과 10인 스터디 분업 전략",
+    "featureFocus": "AI 채점(누락 키워드 확인) + 프리미엄 10인 스터디",
+    "recommendedAssets": ["assets/grade-partial.png", "assets/grade-full.png"],
+    "done": false
+  },
+  {
+    "id": "topic-019",
+    "category": "공부법·스터디",
+    "exam": "수험생 공통",
+    "keyword": "PC와 스마트폰 오가며 랜덤문제 이어풀기",
+    "angle": "집에서는 PC 키보드로 서술형 쓰고, 밖에서는 스마트폰 카드·오디오로 끊김 없이 이어 공부하는 학습상태 저장 활용법",
+    "featureFocus": "현재 학습상태 저장 및 다른 기기 이어풀기",
+    "recommendedAssets": ["assets/card-quiz-1.png", "assets/card-quiz-card.png"],
+    "done": false
+  },
+  {
+    "id": "topic-020",
+    "category": "통암기 자격증",
+    "exam": "감정평가사·법무사·변리사 2차",
+    "keyword": "전문자격 2차 시험 PDF 요약집 문제집 자동변환",
+    "angle": "강사 요약 PDF·DOCX 자료를 업로드해 문제·정답·빈칸 초안을 자동 생성하고 내 스타일로 다듬는 단권화 프로세스",
+    "featureFocus": "PDF/DOCX AI 문제 자동생성",
+    "recommendedAssets": ["assets/doc-upload.png", "assets/doc-select.png"],
+    "done": false
+  },
+  {
+    "id": "topic-021",
+    "category": "소방·법령",
+    "exam": "소방시설관리사 2차",
+    "keyword": "스프링클러 옥내소화전 수치 헷갈림 잡는 오답노트",
+    "angle": "수원 수량·방수압력·배관 구경처럼 서로 비슷해 헷갈리는 소방 기준 수치를 오답노트와 중요도 별표로 집중 격파하는 법",
+    "featureFocus": "오답노트 + 중요도 별표 필터",
+    "recommendedAssets": ["assets/settings-new.png", "assets/card-quiz-3.png"],
+    "done": false
+  },
+  {
+    "id": "topic-022",
+    "category": "통암기 자격증",
+    "exam": "임상심리사 2급 실기",
+    "keyword": "임상심리사 2급 실기 서술형 기출 암기 전략",
+    "angle": "심리검사 해석·DSM 진단기준·상담이론 서술형 기출을 과목별 폴더로 정리하고 목록형·카드형으로 빠르게 회독하는 방법",
+    "featureFocus": "목록형·카드형 학습 + 카테고리 구조화",
+    "recommendedAssets": ["assets/card-quiz-1.png", "assets/card-quiz-3.png"],
+    "done": false
+  },
+  {
+    "id": "topic-023",
+    "category": "공부법·스터디",
+    "exam": "강사·스터디장",
+    "keyword": "스터디원에게 내 문제집 안전하게 공유하는 법",
+    "angle": "PDF 파일로 뿌리면 수정할 때마다 다시 보내야 하는 번거로움과 원본 훼손 걱정 없이 전용 공유 ID로 실시간 배포하는 법",
+    "featureFocus": "전용 공유 ID + 읽기 전용 팔로우 관리",
+    "recommendedAssets": ["assets/main-screen.png", "assets/subject-create.png"],
+    "done": false
+  },
+  {
+    "id": "topic-024",
+    "category": "통암기 자격증",
+    "exam": "나무의사 2차·산림기사 실기",
+    "keyword": "나무의사 2차 수목병해충 서술형 이미지 암기법",
+    "angle": "병징·표징·방제법처럼 사진과 서술을 함께 외워야 하는 시험에서 참고 이미지 삽입과 카드 반복을 결합하는 공부법",
+    "featureFocus": "참고 이미지 삽입 + 카드학습",
+    "recommendedAssets": ["assets/answer-edit-exact.png", "assets/card-quiz-card.png"],
+    "done": false
+  },
+  {
+    "id": "topic-025",
+    "category": "소방·법령",
+    "exam": "소방공무원·소방승진시험",
+    "keyword": "소방관계법령 암기 백지복습과 GPT 해설 활용",
+    "angle": "단순 암기만 하면 응용문제에서 무너지는 법령 조항: GPT 해설로 취지를 1분 만에 이해하고 빈칸으로 정확히 암기하기",
+    "featureFocus": "GPT 해설 + 빈칸학습 (주의사항 포함)",
+    "recommendedAssets": ["assets/blank-study.png", "assets/main-screen.png"],
+    "done": false
+  },
+  {
+    "id": "topic-026",
+    "category": "통암기 자격증",
+    "exam": "간호사·보건계열 국가고시",
+    "keyword": "간호사 국시 방대한 암기 과목 회독 속도 올리기",
+    "angle": "성인간호·약리·법규 등 방대한 암기량을 아는 문제 제외·중요도 필터로 시험 직전 1주일 압축 회독하는 전략",
+    "featureFocus": "중요도 필터 + 목록형 빠른 훑기",
+    "recommendedAssets": ["assets/card-quiz-1.png", "assets/settings-new.png"],
+    "done": false
+  },
+  {
+    "id": "topic-027",
+    "category": "공부법·스터디",
+    "exam": "수험생 공통",
+    "keyword": "눈으로만 읽는 공부 vs 직접 써보는 인출 학습",
+    "angle": "형광펜 긋고 5번 읽어도 백지 앞에서 하얘지는 이유와, 키보드·손글씨 인출 + 즉시 AI 채점이 기억을 오래 남기는 원리",
+    "featureFocus": "직접 쓰기 + 두들링 + AI 채점",
+    "recommendedAssets": ["assets/grade-full.png", "assets/doodling.jpg"],
+    "done": false
+  },
+  {
+    "id": "topic-028",
+    "category": "통암기 자격증",
+    "exam": "공인중개사 2차",
+    "keyword": "공인중개사 공법 중개사법 암기 숫자 정리법",
+    "angle": "매번 헷갈리는 용적률·건폐율·행정처분 기준 숫자를 빈칸학습과 내 목소리 녹음 오디오로 확실히 각인시키는 방법",
+    "featureFocus": "빈칸학습 + 직접 녹음 오디오",
+    "recommendedAssets": ["assets/blank-edit.png", "assets/audio-new.png"],
+    "done": false
+  },
+  {
+    "id": "topic-029",
+    "category": "소방·법령",
+    "exam": "소방시설관리사 2차",
+    "keyword": "소방시설관리사 3인 스터디 NFTC 분업 제작 예시",
+    "angle": "수계소화설비·가스계소화설비·경보피난설비를 3명이 나눠 제작하고 팔로우로 합쳐 공부할 때 생기는 시간 절약 효과",
+    "featureFocus": "팔로우 스터디 베이직 3인 실전 예시",
+    "recommendedAssets": ["assets/main-screen.png", "assets/subject-create.png"],
+    "done": false
+  },
+  {
+    "id": "topic-030",
+    "category": "통암기 자격증",
+    "exam": "정보처리기사 실기",
+    "keyword": "정보처리기사 실기 단답형 개념 통암기 전략",
+    "angle": "디자인 패턴·네트워크·보안·SQL 개념 단답형을 엑셀 정리본으로 올려두고 랜덤 셔플로 시험 직전까지 무한 반복하는 법",
+    "featureFocus": "Excel 일괄추가 + 랜덤 출제",
+    "recommendedAssets": ["assets/subject-create.png", "assets/card-quiz-2.png"],
+    "done": false
+  },
+  {
+    "id": "topic-031",
+    "category": "소방·법령",
+    "exam": "소방시설관리사·소방설비기사",
+    "keyword": "제연설비 자동화재탐지설비 설치기준 암기 순서",
+    "angle": "긴 설치기준 문장을 통째로 외우지 않고 항목별 번호·형광펜·핵심 수치 빈칸으로 쪼개 외우는 실전 서브노트 편집법",
+    "featureFocus": "정답 편집(형광펜·서식) + 빈칸 편집",
+    "recommendedAssets": ["assets/answer-edit-exact.png", "assets/blank-edit.png"],
+    "done": false
+  },
+  {
+    "id": "topic-032",
+    "category": "공부법·스터디",
+    "exam": "수험생 공통",
+    "keyword": "시험 D-30 파이널 총정리 루틴 3단계",
+    "angle": "D-30 오답노트 압축 → D-14 랜덤 A4 모의시험지 출력 실전 연습 → D-3 오디오·카드 초고속 회독 타임라인",
+    "featureFocus": "오답노트 + 시험지형 출력 + 오디오",
+    "recommendedAssets": ["assets/audio-new.png", "assets/settings-new.png"],
+    "done": false
+  },
+  {
+    "id": "topic-033",
+    "category": "통암기 자격증",
+    "exam": "에너지관리기사·공조냉동기계기사 실기",
+    "keyword": "공조냉동기계기사 실기 필답형 공식·단위 암기법",
+    "angle": "열역학·냉동사이클 공식과 단위 기호를 입력 매크로와 두들링 스케치로 손에 익혀 실기 필답형 실수 줄이기",
+    "featureFocus": "입력 매크로 + 두들링 스케치",
+    "recommendedAssets": ["assets/doodling.jpg", "assets/grade-full.png"],
+    "done": false
+  },
+  {
+    "id": "topic-034",
+    "category": "소방·법령",
+    "exam": "소방기술사·건축전기설비기술사",
+    "keyword": "기술사 스터디 10인 공동 서브노트 구축 가이드",
+    "angle": "10명이 기출 토픽을 분담해 프리미엄 팔로우로 연결하고, 각자 자기 약점 토픽만 별표·오답노트로 따로 관리하는 법",
+    "featureFocus": "프리미엄 10인 팔로우 스터디",
+    "recommendedAssets": ["assets/main-screen.png", "assets/settings-new.png"],
+    "done": false
+  },
+  {
+    "id": "topic-035",
+    "category": "공부법·스터디",
+    "exam": "키보드 학습자",
+    "keyword": "마우스 없이 키보드 단축키만으로 초고속 암기",
+    "angle": "Ctrl+Enter 정답 열기, Shift+Enter 빈칸 하나씩 열기, Ctrl+Alt+Enter AI 채점까지 손 안 떼고 공부하는 단축키 루틴",
+    "featureFocus": "키보드 단축키 + 입력 매크로",
+    "recommendedAssets": ["assets/grade-full.png", "assets/blank-study.png"],
+    "done": false
+  },
+  {
+    "id": "topic-036",
+    "category": "소방·법령",
+    "exam": "소방시설관리사 1·2차",
+    "keyword": "소방시설관리사 1차에서 2차 넘어갈 때 단권화 팁",
+    "angle": "1차 객관식 공부 때 정리한 법령을 버리지 않고 2차 서술형 서브노트로 그대로 이어 쓰는 디지털 단권화 전략",
+    "featureFocus": "카테고리 계층 관리 + 빈칸/서술형 전환",
+    "recommendedAssets": ["assets/main-screen.png", "assets/blank-study.png"],
+    "done": false
+  }
+]
