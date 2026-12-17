@@ -25,6 +25,18 @@
       "#마이서브노트"
     ],
     "snsSummary": "소방시설관리사 2차, 눈으로 5회독해도 막상 백지 앞에서 안 써지시나요?\n읽기 회독을 '직접 인출 + 두문자 힌트 + 빠뜨린 키워드 점검' 루틴으로 바꾸면 암기 효율이 완전히 달라집니다.\n법령·NFTC 디지털 단권화부터 AI 채점·오답노트까지 한곳에서 정리하는 법을 정리했습니다.\nhttps://mysubnote.kr",
+    "generatedImages": [
+      {
+        "src": "blog/images/post-20261217-topic-001-hero.jpg",
+        "label": "대표 썸네일 · 도입부 추천",
+        "caption": "종이 교재 회독 vs 디지털 단권화 대비 일러스트"
+      },
+      {
+        "src": "blog/images/post-20261217-topic-001-routine.png",
+        "label": "본문 2번 섹션 삽입 추천",
+        "caption": "소방시설관리사 2차 3단계 단권화 암기 루틴 인포그래픽"
+      }
+    ],
     "assets": [
       "assets/main-screen.png",
       "assets/grade-full.png"
