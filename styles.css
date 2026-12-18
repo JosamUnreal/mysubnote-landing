@@ -14,8 +14,8 @@ img{max-width:100%;display:block}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;color:var(--navy)}
 .brand img{width:38px;height:38px;border-radius:10px}
-.navlinks{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:700;color:#53657d}
-.navlinks a{text-decoration:none}
+.navlinks{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:700;color:#53657d}
+.navlinks a{text-decoration:none;white-space:nowrap;flex-shrink:0}
 .navlinks a.active{color:var(--navy)}
 .nav-cta{padding:10px 16px;border-radius:10px;background:var(--navy);color:#fff!important}
 .hero{padding:88px 0 72px;background:radial-gradient(circle at 80% 10%,#e8f5f4 0,transparent 35%),linear-gradient(180deg,#fbfcfe,#fff)}
@@ -311,15 +311,21 @@ details p{color:var(--muted);margin:12px 0 0}
 .lightbox-meta{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;color:#fff;background:rgba(0,0,0,.42);border-radius:999px;padding:7px 13px;font-size:13px;white-space:nowrap}
 body.lightbox-lock{overflow:hidden}
 
-@media(max-width:900px){
+/* 6개 메뉴 + CTA 버튼이 애매한 중간 폭(901~1080px)에서 2줄로 꺾이지 않도록 1080px에서 햄버거 메뉴로 전환 */
+@media(max-width:1180px){
+  .navlinks{gap:18px}
+}
+@media(max-width:1080px){
   .nav{height:72px;position:relative}
   .menu-toggle{display:flex;margin-left:auto}
   .navlinks{display:none;position:absolute;top:64px;right:0;width:min(310px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 16px 46px rgba(20,45,75,.16);z-index:60;flex-direction:column;gap:0;align-items:stretch}
   .navlinks.open{display:flex}
   .navlinks a,.navlinks button,.navlinks a:not(.nav-cta){display:block!important;padding:12px 14px;border-radius:10px;font-size:14px}
   .navlinks a:hover{background:#f5f8fc}
-  .navlinks .nav-cta{margin-top:7px;padding:12px 14px;text-align:center;border-radius:10px}
+  .navlinks .nav-cta{margin-top:7px;padding:12px 14px;text-align:center;border-radius:10px;display:inline-flex!important}
   .brand{min-width:0}
+}
+@media(max-width:900px){
   .band{min-height:100px;padding:19px 18px;border-radius:20px}
   .band h3{font-size:24px;line-height:1.25;margin:0 0 7px}
   .band p{font-size:14px;line-height:1.55}
