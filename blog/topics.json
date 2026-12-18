@@ -17,7 +17,7 @@
     "angle": "100% 필답형 위험물 실기에서 지정수량·제조소 시설기준·소화설비 수치를 토씨 안 틀리고 외우는 빈칸+오답노트 전략",
     "featureFocus": "핵심어 빈칸학습 + 오답노트",
     "recommendedAssets": ["assets/blank-study.png", "assets/blank-edit.png"],
-    "done": false
+    "done": true
   },
   {
     "id": "topic-003",
