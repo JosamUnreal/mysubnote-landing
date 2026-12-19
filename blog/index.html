@@ -608,6 +608,7 @@
       const lines = String(post.body || "").split(/\r?\n/);
       const chunks = [];
       let listItems = [];
+      let tableRows = [];
       let h2Count = 0;
 
       const flushList = () => {
@@ -620,6 +621,54 @@
         listItems = [];
       };
 
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        const parsed = tableRows
+          .map((row) =>
+            row
+              .replace(/^\|/, "")
+              .replace(/\|$/, "")
+              .split("|")
+              .map((c) => c.trim())
+          )
+          .filter((cells) => !cells.every((c) => /^:?-+:?$/.test(c)));
+        if (parsed.length) {
+          const [head, ...bodyRows] = parsed;
+          const theadHtml =
+            `<thead><tr>` +
+            head
+              .map(
+                (c) =>
+                  `<th style="padding:10px 12px;border:1px solid #d7e1ec;background:#f4f7fb;color:#0d274b;font-weight:700;text-align:left;">${formatInline(c)}</th>`
+              )
+              .join("") +
+            `</tr></thead>`;
+          const tbodyHtml = bodyRows.length
+            ? `<tbody>` +
+              bodyRows
+                .map(
+                  (r) =>
+                    `<tr>` +
+                    r
+                      .map(
+                        (c, i) =>
+                          `<td style="padding:10px 12px;border:1px solid #e2e8f0;background:${i === 0 ? "#fafcff" : "#ffffff"};font-weight:${i === 0 ? "700" : "400"};vertical-align:top;">${formatInline(c)}</td>`
+                      )
+                      .join("") +
+                    `</tr>`
+                )
+                .join("") +
+              `</tbody>`
+            : "";
+          chunks.push(
+            `<div style="overflow-x:auto;margin:24px 0;">` +
+              `<table style="width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65;color:#222222;word-break:keep-all;">${theadHtml}${tbodyHtml}</table>` +
+            `</div>`
+          );
+        }
+        tableRows = [];
+      };
+
       if (includeImages && images[0]) {
         chunks.push(makeFigureHtml(images[0], absoluteUrls));
       }
@@ -628,8 +677,17 @@
         const line = rawLine.trim();
         if (!line) {
           flushList();
+          flushTable();
           continue;
         }
+
+        // Markdown Table row: "| a | b | c |"
+        if (/^\|.+\|$/.test(line)) {
+          flushList();
+          tableRows.push(line);
+          continue;
+        }
+        flushTable();
 
         // H2: "## ..." or "■ ..." — 과한 컬러 바 없이 깔끔한 검정 소제목 + 얇은 하단선
         if (/^(##\s+|■\s*)/.test(line)) {
@@ -679,6 +737,7 @@
         );
       }
       flushList();
+      flushTable();
 
       return `<div style="font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;color:#222222;">\n${chunks.join("\n")}\n</div>`;
     }
