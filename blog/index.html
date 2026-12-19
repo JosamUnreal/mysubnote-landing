@@ -609,6 +609,7 @@
       const chunks = [];
       let listItems = [];
       let tableRows = [];
+      let quoteLines = [];
       let h2Count = 0;
 
       const flushList = () => {
@@ -619,6 +620,23 @@
           `</ul>`
         );
         listItems = [];
+      };
+
+      const flushQuote = () => {
+        if (!quoteLines.length) return;
+        if (quoteLines.length === 1) {
+          chunks.push(
+            `<blockquote style="margin:26px 0;padding:4px 0 4px 16px;border-left:3px solid #cbd5e1;color:#555555;font-size:15.5px;line-height:1.85;word-break:keep-all;">${formatInline(quoteLines[0])}</blockquote>`
+          );
+        } else {
+          const inner = quoteLines
+            .map((ql, idx) => `<p style="margin:0${idx < quoteLines.length - 1 ? " 0 7px" : ""};">${formatInline(ql)}</p>`)
+            .join("");
+          chunks.push(
+            `<blockquote style="margin:20px 0 24px;padding:15px 18px;border-left:3px solid #94a3b8;background:#f8fafc;color:#334155;font-size:15px;line-height:1.8;word-break:keep-all;">${inner}</blockquote>`
+          );
+        }
+        quoteLines = [];
       };
 
       const flushTable = () => {
@@ -678,16 +696,26 @@
         if (!line) {
           flushList();
           flushTable();
+          flushQuote();
           continue;
         }
 
         // Markdown Table row: "| a | b | c |"
         if (/^\|.+\|$/.test(line)) {
           flushList();
+          flushQuote();
           tableRows.push(line);
           continue;
         }
         flushTable();
+
+        // Blockquote: "> ..." — 1줄은 요약 인용, 여러 줄 연속은 법령·기술기준 원문 박스
+        if (/^>\s*/.test(line)) {
+          flushList();
+          quoteLines.push(line.replace(/^>\s*/, "").trim());
+          continue;
+        }
+        flushQuote();
 
         // H2: "## ..." or "■ ..." — 과한 컬러 바 없이 깔끔한 검정 소제목 + 얇은 하단선
         if (/^(##\s+|■\s*)/.test(line)) {
@@ -713,16 +741,6 @@
           continue;
         }
 
-        // Blockquote: "> ..." — 은은한 회색 세로선만 (배경 박스·굵은 폰트 제거)
-        if (/^>\s*/.test(line)) {
-          flushList();
-          const text = line.replace(/^>\s*/, "").trim();
-          chunks.push(
-            `<blockquote style="margin:26px 0;padding:4px 0 4px 16px;border-left:3px solid #cbd5e1;color:#555555;font-size:15.5px;line-height:1.85;word-break:keep-all;">${formatInline(text)}</blockquote>`
-          );
-          continue;
-        }
-
         // Bullet list: "- ..." or "• ..."
         if (/^[-•]\s+/.test(line)) {
           const text = line.replace(/^[-•]\s+/, "").trim();
@@ -738,6 +756,7 @@
       }
       flushList();
       flushTable();
+      flushQuote();
 
       return `<div style="font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;color:#222222;">\n${chunks.join("\n")}\n</div>`;
     }
