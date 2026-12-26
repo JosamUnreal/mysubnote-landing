@@ -717,13 +717,14 @@
         }
         flushQuote();
 
-        // H2: "## ..." or "■ ..." — 과한 컬러 바 없이 깔끔한 검정 소제목 + 얇은 하단선
+        // H2: "## ..." or "■ ..." — 단락 나눔선을 소제목 위쪽에 배치해 티스토리·네이버 복붙 시 재편집 방지
         if (/^(##\s+|■\s*)/.test(line)) {
           flushList();
           h2Count += 1;
           const text = line.replace(/^(##\s+|■\s*)/, "").trim();
           chunks.push(
-            `<h2 style="font-size:21px;font-weight:700;color:#111111;margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid #e5e7eb;line-height:1.45;word-break:keep-all;">${formatInline(text)}</h2>`
+            `<hr style="border:0;border-top:1px solid #e5e7eb;margin:34px 0 22px;" />\n` +
+            `<h2 style="font-size:21px;font-weight:700;color:#111111;margin:0 0 16px;line-height:1.45;word-break:keep-all;">${formatInline(text)}</h2>`
           );
           if (includeImages && h2Count === 2 && images[1]) {
             chunks.push(makeFigureHtml(images[1], absoluteUrls));
