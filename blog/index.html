@@ -265,7 +265,9 @@
         top: 72px;
         max-height: calc(100vh - 92px);
         overflow-y: auto;
+        overscroll-behavior: contain;
         padding-right: 4px;
+        padding-bottom: 16px;
       }
       .sidebar-panel::-webkit-scrollbar { width: 6px; }
       .sidebar-panel::-webkit-scrollbar-thumb {
@@ -287,15 +289,16 @@
 
     /* Collapsible NFTC Code Group Card */
     .nftc-folder {
+      flex-shrink: 0;
       background: #fff;
       border: 1px solid #d5e5e3;
       border-radius: 14px;
-      overflow: hidden;
     }
     .nftc-folder-head {
       width: 100%;
       border: 0;
       background: #f0fdfa;
+      border-radius: 13px;
       padding: 11px 13px;
       display: flex;
       align-items: center;
@@ -311,6 +314,7 @@
       background: #ccfbf1;
     }
     .nftc-folder.open .nftc-folder-head {
+      border-radius: 13px 13px 0 0;
       border-bottom: 1px solid #d5e5e3;
     }
     .nftc-folder-title-wrap {
@@ -360,12 +364,14 @@
       gap: 7px;
       padding: 9px;
       background: #f8fafc;
+      border-radius: 0 0 13px 13px;
     }
     .nftc-folder.open .nftc-folder-body {
       display: flex;
     }
 
     .post-item {
+      flex-shrink: 0;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -849,6 +855,7 @@
 
     let allPosts = [];
     let activeFolder = "pending"; // "pending" | "published" | "nftc"
+    let lastRenderedFolder = null;
     let activeSubCategory = "전체"; // category filter inside pending/published
     let activeNftcCode = "전체"; // e.g. "전체" | "101" | "102" | "103"
     let nftcUnpublishedOnly = false;
@@ -1692,6 +1699,8 @@
       renderSubControls(buckets, pubSet);
 
       const listEl = document.getElementById("postList");
+      const prevScrollTop = lastRenderedFolder === activeFolder ? listEl.scrollTop : 0;
+      lastRenderedFolder = activeFolder;
 
       if (activeFolder === "nftc") {
         // Group NFTC posts by code number
@@ -1786,6 +1795,7 @@
         });
 
         bindPostItemClicks(listEl);
+        listEl.scrollTop = prevScrollTop;
         const current = flatVisible.find((p) => p.id === selectedId) || flatVisible[0];
         renderDetail(current);
       } else {
@@ -1816,6 +1826,7 @@
           .join("");
 
         bindPostItemClicks(listEl);
+        listEl.scrollTop = prevScrollTop;
         const current = filtered.find((p) => p.id === selectedId) || filtered[0];
         renderDetail(current);
       }
