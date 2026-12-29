@@ -460,6 +460,9 @@
     }
 
     /* Detail Pane */
+    #detailArea {
+      scroll-margin-top: 72px;
+    }
     .detail-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -856,6 +859,7 @@
     let allPosts = [];
     let activeFolder = "pending"; // "pending" | "published" | "nftc"
     let lastRenderedFolder = null;
+    let lastRenderedPostId = null;
     let activeSubCategory = "전체"; // category filter inside pending/published
     let activeNftcCode = "전체"; // e.g. "전체" | "101" | "102" | "103"
     let nftcUnpublishedOnly = false;
@@ -1480,12 +1484,24 @@
       `;
     }
 
+    function scrollDetailToTop() {
+      if (window.innerWidth <= 900) {
+        const detailEl = document.getElementById("detailArea");
+        if (detailEl) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }
+
     function renderDetail(post) {
       const area = document.getElementById("detailArea");
       if (!post) {
+        lastRenderedPostId = null;
         area.innerHTML = `<div class="empty-state">표시할 원고가 없습니다.</div>`;
         return;
       }
+      const postChanged = Boolean(lastRenderedPostId && lastRenderedPostId !== post.id);
+      lastRenderedPostId = post.id;
       const pubSet = getPublishedSet();
       const isPub = pubSet.has(post.id);
       const isNftc = isNftcPost(post);
@@ -1670,6 +1686,10 @@
       document.getElementById("togglePubBtn").addEventListener("click", () => {
         togglePublishState(post.id);
       });
+
+      if (postChanged) {
+        scrollDetailToTop();
+      }
     }
 
     function renderEmptySidebar(buckets, q) {
@@ -1865,10 +1885,11 @@
 
       listEl.querySelectorAll(".post-item").forEach((el) => {
         el.addEventListener("click", () => {
+          const clickedSame = selectedId === el.dataset.id;
           selectedId = el.dataset.id;
           render();
-          if (window.innerWidth <= 900) {
-            document.getElementById("detailArea").scrollIntoView({ behavior: "smooth", block: "start" });
+          if (clickedSame) {
+            scrollDetailToTop();
           }
         });
       });
