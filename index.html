@@ -70,14 +70,14 @@
 
 <section class="section print-promo-section" id="wrong-note-print"><div class="container showcase">
  <div class="copy">
-  <div class="kicker"><span class="new-pill">NEW</span>WRONG NOTE &amp; PRINT</div>
+  <div class="kicker">WRONG NOTE &amp; PRINT</div>
   <h3>틀린 문제는 오답노트에,<br>정리한 노트는 종이 시험지로.</h3>
-  <p>헷갈리는 문제만 버튼 한 번으로 오답노트에 모아두고, 정리한 과목이나 오답노트를 <b>서브노트형</b> 또는 <b>시험지형</b>으로 깔끔하게 배열해 바로 인쇄하거나 PDF로 보관할 수 있습니다.</p>
+  <p>헷갈리는 문제만 버튼 한 번으로 오답노트에 모아두고, 정리한 과목이나 오답노트를 <b>서브노트형</b>·<b>시험지형</b>·<b>좌우 분할형</b>으로 깔끔하게 배열해 바로 인쇄하거나 PDF로 보관할 수 있습니다.</p>
   <ul class="checks">
    <li><b>오답노트</b> — 문제 풀이 중 원클릭 등록, 과목별 자동 분류·해제 (전 등급)</li>
-   <li><b>서브노트형 &amp; 시험지형 출력</b> — 문제+정답 한눈에 보기 / 앞장 문제지·뒷장 정답지</li>
-   <li><b>랜덤 모의시험지 추출</b> — 원하는 문제 개수만 무작위로 뽑아 실전처럼 출력</li>
-   <li><b>실시간 A4 미리보기</b> — 1단·2단, 글자 크기, 힌트·메모, 흑백 절약 모드 지원</li>
+   <li><b>3종 출력 레이아웃</b> — 서브노트형 / 시험지형 / 좌우 분할형(왼쪽 문제 · 오른쪽 정답)</li>
+   <li><b>세로·가로(A4) &amp; 다단 구성</b> — 세로 1~2단, 가로 최대 3단 · 랜덤 개수 뽑기 지원</li>
+   <li><b>실시간 A4 미리보기</b> — 글자 크기, 힌트·메모 포함 여부, 흑백 절약 모드 자유 설정</li>
   </ul>
   <div class="actions print-sample-actions">
    <a class="btn btn-primary" href="downloads/mysubnote-print-sample.pdf" target="_blank" rel="noopener">📄 A4 출력 샘플 보기 (PDF)</a>
@@ -94,6 +94,7 @@
    <div class="pm-tabs" role="tablist" aria-label="출력 형식 미리보기 전환">
     <button type="button" class="pm-tab active" data-pm-mode="subnote" role="tab" aria-selected="true">서브노트형</button>
     <button type="button" class="pm-tab" data-pm-mode="exam" role="tab" aria-selected="false">시험지형</button>
+    <button type="button" class="pm-tab" data-pm-mode="split" role="tab" aria-selected="false">좌우 분할형</button>
    </div>
   </div>
   <div class="pm-a4" data-pm-panel="subnote">
@@ -115,16 +116,54 @@
    <div class="pm-q">2. 수동기동방식에서 예비펌프를 설치하지 않을 수 있는 경우 5가지를 쓰시오.</div>
    <div class="pm-exam-foot">↳ 뒷장 정답지에 힌트(두문자)·정답·메모 자동 정리</div>
   </div>
+  <div class="pm-a4" data-pm-panel="split" hidden>
+   <div class="pm-a4-head"><strong>📌 오답노트 (좌우 분할형)</strong><span>가로 A4 · 문제·정답 병렬</span></div>
+   <div class="pm-split-grid">
+    <div class="pm-split-col">
+     <div class="pm-split-label">문제</div>
+     <div class="pm-subj">[NFTC_102.옥내소화전설비]</div>
+     <div class="pm-q">1. 물올림장치의 설치기준 2가지를 쓰시오.</div>
+     <div class="pm-hint">힌트: 전백15급</div>
+    </div>
+    <div class="pm-split-col">
+     <div class="pm-split-label">정답</div>
+     <div class="pm-ans" style="padding-left:0">
+      <div>① <span class="pm-hl">전용의 수조</span>를 설치할 것</div>
+      <div>② 유효수량 <b class="pm-accent">100 L 이상</b>, 구경 <b class="pm-accent">15 mm 이상</b> 급수배관 연결</div>
+     </div>
+    </div>
+   </div>
+  </div>
   <div class="pm-opts">
-   <span>1단 / 2단</span><span>글자 크기</span><span>힌트·메모 선택</span><span>흑백 절약 모드</span><span>종이 인쇄 · PDF</span>
+   <span>세로 / 가로(A4)</span><span>1단·2단·3단</span><span>좌우 분할형</span><span>힌트·메모 선택</span><span>흑백 절약 모드</span>
   </div>
  </div>
 </div></section>
 
 <section class="section soft"><div class="container">
+ <div class="section-head center"><div class="kicker">STUDY CONVENIENCE</div><h2>실전 공부 흐름을 끊지 않는 편의 기능</h2><p class="lead">자주 쓰는 단위·기호 입력부터 기기 전환까지, 공부에 집중할 수 있도록 돕습니다.</p></div>
+ <div class="utility-grid">
+  <article class="utility-card">
+   <div class="kicker">INPUT MACRO</div>
+   <h3>한글 자판 그대로, 단축어 입력 매크로</h3>
+   <p>영문 전환이나 특수문자표 없이 한글 자판에서 단축어를 치고 띄어쓰기만 누르면 자주 쓰는 단위·기호로 자동 변환됩니다. 최대 100개까지 직접 등록할 수 있고 PC·모바일에 자동 동기화됩니다.</p>
+   <div class="utility-chips"><span>ㅣ/ㅡ → L/min</span><span>ㅐㅊ → ℃</span><span>ㅡ2 → ㎡</span><span>편집 툴바 Ω 지원</span></div>
+   <a class="utility-link" href="/guide#input-macro">입력 매크로 자세히 보기 →</a>
+  </article>
+  <article class="utility-card">
+   <div class="kicker">SYNC &amp; RESUME</div>
+   <h3>현재 학습상태 저장 · 다른 기기 이어풀기</h3>
+   <p>공부 중 현재 학습상태를 저장해 두면 풀던 위치는 물론 랜덤으로 섞인 문제 순서까지 그대로 보관됩니다. PC에서 풀던 문제를 모바일·태블릿에서 순서 그대로 바로 이어서 풀 수 있습니다.</p>
+   <div class="utility-chips"><span>랜덤 순서 그대로 유지</span><span>PC ↔ 모바일 이어풀기</span><span>오답·카드·빈칸 지원</span></div>
+   <a class="utility-link" href="/guide#study-resume">이어풀기 자세히 보기 →</a>
+  </article>
+ </div>
+</div></section>
+
+<section class="section"><div class="container">
  <div class="follow-promo-band">
   <div>
-   <div class="kicker">NEW · FOLLOW STUDY</div>
+   <div class="kicker">FOLLOW STUDY</div>
    <h3>혼자 다 만들지 말고,<br>스터디원과 과목을 나누어 함께 공부하세요.</h3>
    <p>베이직(3인 스터디) · 프리미엄(10인 스터디) · 프로페서(100명 공유)까지. 각자 맡은 과목의 문제를 만들고 전용 공유 ID로 팔로우해 실시간으로 함께 학습할 수 있습니다.</p>
   </div>
